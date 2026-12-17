@@ -59,3 +59,44 @@
   body *, body *::before, body *::after {animation:none!important; transition:none!important}
   .reveal {opacity:1; transform:none}
 }
+
+.system-map {grid-column:1/-1; background:#182321; color:#eff5e9; padding:clamp(20px,3vw,40px)}
+.system-map .architecture-top {text-transform:uppercase; align-items:center; font-size:11px; gap:12px}
+.system-map a {color:var(--lime); text-underline-offset:4px; white-space:nowrap}
+.service-grid {display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:30px}
+.service-grid>div {display:flex; flex-direction:column; border-top:1px solid #50645b; padding-top:22px}
+.service-grid small,.service-grid b {font:11px var(--mono); color:var(--lime)}
+.service-grid strong {font-size:clamp(20px,2vw,28px); letter-spacing:-.04em; margin-top:12px}
+.service-grid p {color:#ced7d2; font-size:14px; margin:6px 0 20px; flex:1}
+.project-actions {gap:10px 20px; margin-top:20px}
+.project-actions .project-link {margin:0; font-size:10px}
+.gateway .project-actions a:first-child {background:var(--ink); color:var(--paper); padding:10px 12px; border:0}
+body.dark .primary {color:var(--paper)}
+body.dark :is(.education-detail p,.eyebrow,.skill-groups span,.credential-list b,.role-label,.time,.live-status,.quick-facts small) {color:var(--soft-ink)}
+.nav nav {margin-left:0}
+.hero-actions {flex-shrink:0}
+.hero-bottom {gap:24px}
+@media(min-width:801px) and (max-width:1150px){
+  .hero .profile-photo {width:34vw;height:34vw;right:3%;top:10%}
+  .nav nav {gap:16px}
+}
+@media(max-width:800px){
+  .nav.wrap {flex-wrap:wrap; height:auto; padding-top:14px}
+  .nav.wrap nav {display:flex; width:100%; order:3; gap:8px 15px; flex-wrap:wrap; padding:10px 0}
+  .nav.wrap nav a {font-size:10px; padding:7px 0}
+  .service-grid {grid-template-columns:1fr; gap:22px}
+  .hero.wrap {min-height:0; padding:44px 0 100px}
+  .hero .eyebrow {margin-top:42px}
+  .hero h1 {font-size:clamp(52px,16vw,100px)}
+  .hero-bottom {margin-top:36px}
+  .hero-actions {flex-direction:row; flex-wrap:wrap}
+  .hero .orb-one {pointer-events:none; z-index:-1}
+  .credentials h2 {font-size:clamp(40px,11vw,62px)}
+}
+@media(max-width:480px){
+  .contact h2 {font-size:14vw}
+  .nav.wrap nav {display:grid; grid-template-columns:repeat(3,1fr); gap:2px 8px}
+  .nav.wrap nav a {font-size:11px; padding:10px 0}
+  .nav.wrap nav a:nth-child(3n+2) {text-align:center}
+  .nav.wrap nav a:nth-child(3n) {text-align:right}
+}

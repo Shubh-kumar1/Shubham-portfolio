@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore Shubham Kumar’s Java and Python backend projects, including GateKeeper API Gateway, load tests, live demos and source code." />
-    <title>Shubham Kumar — Backend Engineer</title>
+    <meta name="description" content="Explore Shubham Kumar’s Spring Boot, Python and applied AI projects, including GateKeeper API Gateway, load tests, live demos and source code." />
+    <title>Shubham Kumar — Backend &amp; AI Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,6 +21,7 @@
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -34,11 +35,11 @@
         <div class="profile-photo" id="profile-photo" aria-hidden="true">
           <img id="profile-image" src="assets/profile.jpeg" alt="Shubham Kumar" />
         </div>
-        <div class="availability"><i></i> Available for opportunities</div>
-        <p class="eyebrow">Hello, I’m</p>
+        <div class="availability"><i></i> Open to backend &amp; AI roles</div>
+        <p class="eyebrow">Backend &amp; AI engineer</p>
         <h1>Shubham<br /><em>Kumar.</em></h1>
         <div class="hero-bottom">
-          <p class="hero-copy">I’m a backend engineer working in Java and Python. I build APIs, test how they handle traffic spikes and design systems that recover when services fail.</p>
+          <p class="hero-copy">I build APIs with Java, Spring Boot and Python. My projects range from a gateway that handles retries to an AI pipeline that checks flood reports.</p>
           <div class="hero-actions">
             <a class="button primary" href="#projects">Explore projects <span>↘</span></a>
             <a class="button text-button" href="#contact">Let’s talk <span>↗</span></a>
@@ -49,21 +50,24 @@
       </section>
 
       <section id="about" class="about wrap section reveal">
-        <div class="section-intro"><p class="eyebrow">01 / About me</p><h2>Engineering with<br /><em>intention.</em></h2></div>
+        <div class="section-intro"><p class="eyebrow">01 / About me</p><h2>Designing for<br /><em>recovery.</em></h2></div>
         <div class="about-content">
           <p class="lead">What happens when a client retries a request or a server goes offline? Those are the questions I like to test.</p>
-          <p class="body-copy">For GateKeeper, I tested how two gateway replicas handled crashes and rolling restarts. For BlueSignal, I worked on turning reports from residents into flood alerts that response teams could use.</p>
+          <p class="body-copy">I tested GateKeeper with two replicas, taking one offline during traffic. In BlueSignal, a PostgreSQL queue lets workers pick up interrupted AI jobs and flag repeated failures for manual review.</p>
           <div class="quick-facts" aria-live="polite">
-            <div><strong id="leetcode-solved">316<span>+</span></strong><small>LeetCode solved</small></div>
-            <div><strong id="github-commits">467<span>+</span></strong><small>GitHub contributions</small></div>
+            <div><strong id="leetcode-solved">345<span>+</span></strong><small>LeetCode solved</small></div>
+            <div><strong id="github-commits">568<span>+</span></strong><small>GitHub contributions</small></div>
             <div><strong>2027</strong><small>Graduating</small></div>
           </div>
           <p class="live-status" id="live-status"><i></i> Checking latest coding stats</p>
         </div>
-        <div class="architecture-card" aria-label="Core tools and focus areas">
-          <div class="architecture-top"><span>CORE_SYSTEMS.JSON</span><span>ONLINE</span></div>
-          <div class="node node-main">JAVA<br /><small>services</small></div><div class="node node-a">REDIS</div><div class="node node-b">POSTGRES</div><div class="node node-c">FASTAPI</div><div class="node node-d">DOCKER</div>
-          <svg viewBox="0 0 580 230" aria-hidden="true"><path d="M286 111 L138 55 M286 111 L434 55 M286 111 L145 176 M286 111 L439 176" /></svg>
+        <div class="system-map">
+          <div class="architecture-top"><span>GateKeeper / Architecture</span><a href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/blob/main/docs/architecture.md" target="_blank" rel="noreferrer">Diagrams ↗</a></div>
+          <div class="service-grid">
+            <div><small>01 / Management</small><strong>Route policies</strong><p>Stores tenant settings and audit records.</p><b>PostgreSQL</b></div>
+            <div><small>02 / Gateway</small><strong>Request routing</strong><p>Checks rate limits before forwarding requests.</p><b>Spring Boot + Redis</b></div>
+            <div><small>03 / Analytics</small><strong>Access events</strong><p>Reads events from Kafka and saves them for usage analysis.</p><b>Kafka + MongoDB</b></div>
+          </div>
         </div>
       </section>
 
@@ -76,11 +80,12 @@
               <div class="project-copy">
                 <p class="project-type">API infrastructure</p>
                 <h3>GateKeeper<br />API Gateway</h3>
-                <p>I built a Java gateway that routes requests, enforces rate limits with Redis and handles repeated POST requests safely. The analytics service consumes Kafka events.</p>
-                <p class="body-copy">Open “Demo accounts” on the sign-in page to try the console with browser-only data.</p>
-                <ul><li>Java 21</li><li>Redis</li><li>Kafka</li><li>PostgreSQL</li></ul>
+                <p>I built a Java gateway that routes requests, enforces rate limits with Redis and handles repeated POST requests safely. Kafka carries access events to a separate analytics service that stores them in MongoDB.</p>
+                <p class="body-copy">Send a request without signing in. Compare response times through the Vercel proxy and the Spring Boot gateway once it wakes up.</p>
+                <ul><li>Java 21</li><li>Spring Boot</li><li>Redis</li><li>Kafka</li><li>MongoDB</li></ul>
                 <div class="project-actions">
-                  <a class="project-link" href="https://gatekeeper-api-gateway.vercel.app/" aria-label="GateKeeper — Live demo" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="https://gatekeeper-api-gateway.vercel.app/?live" aria-label="GateKeeper — Test live API" target="_blank" rel="noreferrer">Test live API <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="https://gatekeeper-api-gateway.vercel.app/" aria-label="GateKeeper — Demo console" target="_blank" rel="noreferrer">Demo console <span aria-hidden="true">↗</span></a>
                   <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/blob/main/docs/failover.mp4" aria-label="GateKeeper — Failover video" target="_blank" rel="noreferrer">Failover video <span aria-hidden="true">↗</span></a>
                   <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway" aria-label="GateKeeper — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                   <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/tree/main/performance" aria-label="GateKeeper — Load test" target="_blank" rel="noreferrer">Load test <span aria-hidden="true">↗</span></a>
@@ -112,10 +117,10 @@
             <article class="project-card blue reveal">
               <div class="project-index">03</div>
               <div class="project-copy">
-                <p class="project-type">Flood response</p>
+                <p class="project-type">Applied AI / Flood response</p>
                 <h3>BlueSignal</h3>
-                <p>I led backend development for a platform that checks flood reports from residents and maps them so response teams can see where help is needed.</p>
-                <ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+                <p>I led backend development for a flood response map. BlueSignal checks reports from residents in the background and can use Gemini or Groq to classify text when the primary model is unavailable.</p>
+                <ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Gemini</li></ul>
                 <div class="project-actions">
                   <a class="project-link" href="https://blue-signal.vercel.app/" aria-label="BlueSignal — Live demo" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
                   <a class="project-link" href="https://github.com/Shubh-kumar1/BLUE-SIGNAL" aria-label="BlueSignal — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -141,20 +146,29 @@
       </section>
 
       <section id="experience" class="experience wrap section reveal">
-        <div class="section-header"><div><p class="eyebrow">03 / Experience</p><h2>Learning by<br /><em>doing.</em></h2></div><p>Practical exposure across machine learning and cloud infrastructure — always driven by a desire to understand the system underneath.</p></div>
+        <div class="section-header"><div><p class="eyebrow">03 / Experience</p><h2>Cloud &amp;<br /><em>ML.</em></h2></div><p>Two virtual internships focused on AWS infrastructure and predictive modeling with Python.</p></div>
         <div class="timeline">
-          <article><div class="time">Jan 2025 — Mar 2025</div><div><p class="role-label">Virtual internship</p><h3>AI-ML Virtual Intern</h3><p>Explored machine learning for predictive analysis using TensorFlow and Python, working with real-world datasets and model optimization.</p></div><ul class="pills"><li>TensorFlow</li><li>Python</li><li>ML</li></ul></article>
           <article><div class="time">Jan 2026 — Mar 2026</div><div><p class="role-label">Virtual internship</p><h3>AWS Cloud Intern</h3><p>Worked with EC2, S3, and RDS while architecting secure cloud solutions and learning to balance reliability, IAM, and cost.</p></div><ul class="pills"><li>EC2</li><li>S3</li><li>RDS</li><li>IAM</li></ul></article>
+          <article><div class="time">Jan 2025 — Mar 2025</div><div><p class="role-label">Virtual internship</p><h3>AI-ML Virtual Intern</h3><p>Explored machine learning for predictive analysis using TensorFlow and Python, working with real-world datasets and model optimization.</p></div><ul class="pills"><li>TensorFlow</li><li>Python</li><li>ML</li></ul></article>
         </div>
       </section>
 
-      <section class="skills wrap section reveal">
-        <div class="skills-head"><p class="eyebrow">04 / Toolkit</p><h2>A practical<br /><em>stack.</em></h2></div>
-        <div class="skill-groups"><div><span>Languages</span><p>Java · Python · SQL · JavaScript</p></div><div><span>Backend</span><p>FastAPI · Flask · WebSockets · REST APIs</p></div><div><span>Data &amp; infra</span><p>PostgreSQL · Redis · Docker · AWS</p></div><div><span>Foundations</span><p>DSA · OOP · System Design · DBMS</p></div></div>
+      <section id="skills" class="skills wrap section reveal">
+        <div class="skills-head"><p class="eyebrow">04 / Toolkit</p><h2>Technical<br /><em>skills.</em></h2></div>
+        <div class="skill-groups">
+          <div><span>Languages</span><p>Java · Python · SQL · TypeScript · JavaScript</p></div>
+          <div><span>Backend</span><p>Spring Boot · FastAPI · Flask · REST APIs · WebSockets</p></div>
+          <div><span>AI &amp; ML</span><p>PyTorch · Hugging Face Transformers · TensorFlow · Text classification</p></div>
+          <div><span>Generative AI</span><p>Gemini API · Groq API · Prompt design</p></div>
+          <div><span>AI coursework</span><p>Retrieval-augmented generation (RAG) · Agentic AI</p></div>
+          <div><span>Data &amp; messaging</span><p>PostgreSQL · Redis · MongoDB · Apache Kafka</p></div>
+          <div><span>Cloud &amp; delivery</span><p>AWS · Docker · Render · Vercel</p></div>
+          <div><span>Foundations</span><p>Data structures &amp; algorithms · OOP · System design</p></div>
+        </div>
       </section>
 
       <section class="credentials wrap section reveal">
-        <div><p class="eyebrow">05 / Credentials</p><h2>Always in<br /><em>motion.</em></h2></div>
+        <div><p class="eyebrow">05 / Credentials</p><h2>Courses &amp;<br /><em>certificates.</em></h2></div>
         <div class="credential-list"><p><span>01</span> Introduction to Cybersecurity <b>Cisco Networking Academy · 2025</b></p><p><span>02</span> Learn Coding with Java from Scratch <b>Udemy · 2025</b></p><p><span>03</span> Git, GitLab, GitHub Fundamentals <b>Udemy · 2025</b></p><p><span>04</span> IBM RAG and Agentic AI <b>IBM · 2026</b></p><p><span>05</span> Object Oriented Programming in Java <b>Coursera · UC San Diego · 2025</b></p></div>
       </section>
 
@@ -163,12 +177,12 @@
       <section id="resume" class="resume-section">
         <div class="wrap resume-inner reveal">
           <div><p class="eyebrow">07 / Resume</p><h2>Everything in<br /><em>one place.</em></h2></div>
-          <div class="resume-actions"><p>For recruiters and collaborators: a concise overview of my backend engineering work, projects, technical skills, internships, and education.</p><div class="resume-buttons"><a class="button primary" href="output/pdf/Shubham_Kumar_Resume.pdf" target="_blank" rel="noreferrer">View resume <span>↗</span></a><a class="button text-button" href="output/pdf/Shubham_Kumar_Resume.pdf" download="Shubham_Kumar_Resume.pdf">Download PDF <span>↓</span></a></div><small>Updated October 2026 · PDF · One page</small></div>
+          <div class="resume-actions"><p>Download my one-page resume for projects, internships, technical skills and education.</p><div class="resume-buttons"><a class="button primary" href="output/pdf/Shubham_Kumar_Resume.pdf" target="_blank" rel="noreferrer">View resume <span>↗</span></a><a class="button text-button" href="output/pdf/Shubham_Kumar_Resume.pdf" download="Shubham_Kumar_Resume.pdf">Download PDF <span>↓</span></a></div><small>Updated October 2026 · PDF · One page</small></div>
         </div>
       </section>
 
       <section id="contact" class="contact">
-        <div class="wrap contact-inner reveal"><p class="eyebrow">08 / Get in touch</p><h2>Let’s create<br />something <em>useful.</em></h2><p class="contact-copy">Open to exciting opportunities, ambitious collaborations, and backend problems worth solving.</p><a class="contact-email" href="mailto:shubhamraj9493@gmail.com">shubhamraj9493@gmail.com <span>↗</span></a><div class="socials"><a href="https://www.linkedin.com/in/shubham-kumar-87bb8b357/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Shubh-kumar1" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://leetcode.com/u/Shubh_kumar01/" target="_blank" rel="noreferrer">LeetCode ↗</a></div></div>
+        <div class="wrap contact-inner reveal"><p class="eyebrow">08 / Get in touch</p><h2>Let’s create<br />something <em>useful.</em></h2><p class="contact-copy">I graduate in 2027 and am open to roles in backend engineering and applied AI.</p><a class="contact-email" href="mailto:shubhamraj9493@gmail.com">shubhamraj9493@gmail.com <span>↗</span></a><div class="socials"><a href="https://www.linkedin.com/in/shubham-kumar-87bb8b357/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Shubh-kumar1" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://leetcode.com/u/Shubh_kumar01/" target="_blank" rel="noreferrer">LeetCode ↗</a></div></div>
       </section>
     </main>
     <aside class="owner-tools" id="owner-tools" hidden aria-label="Portfolio owner tools">
