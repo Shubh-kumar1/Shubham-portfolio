@@ -100,3 +100,27 @@ body.dark :is(.education-detail p,.eyebrow,.skill-groups span,.credential-list b
   .nav.wrap nav a:nth-child(3n+2) {text-align:center}
   .nav.wrap nav a:nth-child(3n) {text-align:right}
 }
+
+/* SportO prototype */
+.sporto-feature {display:grid; grid-template-columns: .9fr 1.1fr; align-items:center; gap:4%; background:#191a1d; color:#faf7ef; padding:clamp(24px,4vw,56px); margin-bottom:17px; scroll-margin-top:24px}
+.sporto-feature .project-type {color:#ff916a; line-height:1.6}
+.sporto-intro h3 {display:flex; align-items:center; gap:14px; font-size:clamp(48px,6vw,84px); line-height:1; letter-spacing:-.075em; margin:22px 0}
+.sporto-intro h3+p {font-size:clamp(20px,2vw,27px); letter-spacing:-.035em; line-height:1.35; margin:0}
+.sporto-intro p:not(.project-type,h3+p) {font-size:14px; line-height:1.75; color:#d2d2ce}
+.sporto-intro summary {cursor:pointer; padding:14px 0; font:12px var(--mono); color:#ff916a}
+.sporto-intro details {border-top:1px solid #454649; margin-top:22px}
+.sport-gallery {position:relative; border:0; margin:0; padding:0; min-width:0}
+.sport-gallery legend {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.sport-gallery input {position:absolute; opacity:0; width:1px}
+.sport-gallery label {display:inline-block; cursor:pointer; color:#dededd; font:12px var(--mono); padding:12px 10px; border-bottom:2px solid transparent}
+.sport-gallery input:checked+label {color:#ff916a; border-color:currentColor}
+.sport-gallery input:focus-visible+label {outline:2px solid white}
+.sport-shots {background:#ff652e; padding:clamp(10px,1.6vw,22px); margin-top:14px}
+.sport-shots img {width:100%; height:auto; display:none; border-radius:4px}
+#games-view:checked~.sport-shots img:first-child,
+#map-view:checked~.sport-shots img:nth-child(2),
+#venue-view:checked~.sport-shots img:last-child {display:block}
+@media(max-width:900px){
+  .sporto-feature {grid-template-columns:100%; gap:18px}
+  .sport-gallery label {padding:12px 7px; font-size:11px}
+}
