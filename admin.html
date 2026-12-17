@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Portfolio editor · Shubham Kumar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2ed;color:#202225;font:16px/1.55 system-ui}
+main{max-width:740px;margin:auto;padding:5vh 22px}header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.065em;margin:40px 0 0}h2{margin-top:0;letter-spacing:-.04em}
+a{color:inherit}section{background:white;padding:24px;margin:22px 0;border:1px solid #ddd}
+button,#verify{display:inline-block;background:#202225;color:white;font:inherit;border:none;cursor:pointer;padding:12px 18px;text-decoration:none}
+button:disabled{opacity:.55}label{display:block;font-weight:600}input,textarea{width:100%;font:inherit;margin:10px 0 18px}
+textarea{padding:12px;min-height:150px;resize:vertical;font-weight:400}output{display:block;position:sticky;top:0;padding:14px;background:#ddf8ab}code{font-size:26px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header><a href="/">← Portfolio</a><button id="out" hidden>Sign out</button></header>
+<h1>Portfolio editor</h1>
+<p>Owner access · Shubh-kumar1</p>
+<output id="status" aria-live="polite">Checking session…</output>
+<section id="auth" hidden><h2>Sign in with GitHub</h2>
+<button id="start">Continue with GitHub ↗</button>
+<div id="challenge" hidden><p>Enter this code on GitHub, then return here. Only approve a request you started.</p>
+<p><code id="code"></code></p><a id="verify" href="https://github.com/login/device" target="_blank" rel="noreferrer">Verify on GitHub ↗</a></div></section>
+<div id="editor" hidden></div>
+</main><script src="/admin.js"></script></body></html>
