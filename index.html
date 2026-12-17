@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Shubham Kumar — Backend Engineer portfolio." />
+    <meta name="description" content="Explore Shubham Kumar’s Java and Python backend projects, including GateKeeper API Gateway, load tests, live demos and source code." />
     <title>Shubham Kumar — Backend Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,7 +38,7 @@
         <p class="eyebrow">Hello, I’m</p>
         <h1>Shubham<br /><em>Kumar.</em></h1>
         <div class="hero-bottom">
-          <p class="hero-copy">Backend &amp; AIML Engineer focused on turning complex problems into thoughtful, scalable systems — from real-time platforms to intelligent data pipelines.</p>
+          <p class="hero-copy">I’m a backend engineer working in Java and Python. I build APIs, test how they handle traffic spikes and design systems that recover when services fail.</p>
           <div class="hero-actions">
             <a class="button primary" href="#projects">Explore projects <span>↘</span></a>
             <a class="button text-button" href="#contact">Let’s talk <span>↗</span></a>
@@ -51,8 +51,8 @@
       <section id="about" class="about wrap section reveal">
         <div class="section-intro"><p class="eyebrow">01 / About me</p><h2>Engineering with<br /><em>intention.</em></h2></div>
         <div class="about-content">
-          <p class="lead">I build reliable backend systems with an eye for the details that make software feel effortless. My work lives at the intersection of clean architecture, practical performance, and a genuine curiosity for how things work.</p>
-          <p class="body-copy">My core focus is scalable Java and Python applications, system architecture, and data structures &amp; algorithms. I enjoy transforming ideas into APIs, event-driven flows, and products that stay dependable as they grow.</p>
+          <p class="lead">What happens when a client retries a request or a server goes offline? Those are the questions I like to test.</p>
+          <p class="body-copy">For GateKeeper, I tested how two gateway replicas handled crashes and rolling restarts. For BlueSignal, I worked on turning reports from residents into flood alerts that response teams could use.</p>
           <div class="quick-facts" aria-live="polite">
             <div><strong id="leetcode-solved">316<span>+</span></strong><small>LeetCode solved</small></div>
             <div><strong id="github-commits">467<span>+</span></strong><small>GitHub contributions</small></div>
@@ -69,21 +69,69 @@
 
       <section id="projects" class="projects section">
         <div class="wrap">
-          <div class="section-header reveal"><div><p class="eyebrow">02 / Selected work</p><h2>Things I’ve<br /><em>built.</em></h2></div><p>Three projects where I led with systems thinking, useful interactions, and the craft of shipping.</p></div>
+          <div class="section-header reveal"><div><p class="eyebrow">02 / Selected work</p><h2>Things I’ve<br /><em>built.</em></h2></div><p>Start with GateKeeper’s load test and failover video, or try Cricket Connect and BlueSignal in your browser.</p></div>
           <div class="project-list">
-            <article class="project-card cricket reveal">
+            <article class="project-card gateway reveal">
               <div class="project-index">01</div>
-              <div class="project-copy"><p class="project-type">Full-stack platform</p><h3>Cricket<br />Connect</h3><p>A platform that brings cricket enthusiasts, local teams, and professional academies together — with player registration, match discovery, bookings, and coach approval workflows.</p><ul><li>Java</li><li>FastAPI</li><li>Redis</li><li>Full stack</li></ul><a class="project-link" href="https://cricket-connect-fastapi.vercel.app/" target="_blank" rel="noreferrer">Visit live project <span>↗</span></a></div>
+              <div class="project-copy">
+                <p class="project-type">API infrastructure</p>
+                <h3>GateKeeper<br />API Gateway</h3>
+                <p>I built a Java gateway that routes requests, enforces rate limits with Redis and handles repeated POST requests safely. A separate service processes traffic events from Kafka.</p>
+                <ul><li>Java 21</li><li>Redis</li><li>Kafka</li><li>PostgreSQL</li></ul>
+                <div class="project-actions">
+                  <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/blob/main/docs/failover.mp4" aria-label="GateKeeper — Failover video" target="_blank" rel="noreferrer">Failover video <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway" aria-label="GateKeeper — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/tree/main/performance" aria-label="GateKeeper — Load test" target="_blank" rel="noreferrer">Load test <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <div class="project-visual gateway-visual">
+                <div class="benchmark">
+                  <small>LOCAL LOAD TEST / 5 MIN</small>
+                  <strong>18.09 ms</strong>95th percentile latency
+                  <div>Request rate <b>1,000 req/s</b></div>
+                  <div>Successful <b>299,828 / 300,000</b></div>
+                </div>
+              </div>
+            </article>
+            <article class="project-card cricket reveal">
+              <div class="project-index">02</div>
+              <div class="project-copy">
+                <p class="project-type">Sports platform</p>
+                <h3>Cricket<br />Connect</h3>
+                <p>Players can discover cricket sessions and book a spot. I separated booking logic from HTTP routes and database queries in the FastAPI backend.</p>
+                <ul><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li></ul>
+                <div class="project-actions">
+                  <a class="project-link" href="https://cricket-connect-fastapi.vercel.app/" aria-label="Cricket Connect — Live demo" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="https://github.com/Shubh-kumar1/Cricket-connect" aria-label="Cricket Connect — Backend repo" target="_blank" rel="noreferrer">Backend repo <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
               <div class="project-visual cricket-visual"><div class="score-card"><span>LIVE MATCH</span><b>148<span>/4</span></b><small>16.3 OVERS</small></div><div class="field"></div><div class="ball"></div></div>
             </article>
             <article class="project-card blue reveal">
-              <div class="project-index">02</div>
-              <div class="project-copy"><p class="project-type">AI hazard intelligence</p><h3>Blue<br />Signal</h3><p>An AI-powered flood response and hazard monitoring system. I led backend development, designing a scalable pipeline for real-time, multimodal environmental data.</p><ul><li>Python</li><li>AI / ML</li><li>Docker</li><li>Architecture</li></ul><a class="project-link" href="https://blue-signal.vercel.app/" target="_blank" rel="noreferrer">Visit live project <span>↗</span></a></div>
+              <div class="project-index">03</div>
+              <div class="project-copy">
+                <p class="project-type">Flood response</p>
+                <h3>BlueSignal</h3>
+                <p>I led backend development for a platform that checks flood reports from residents and maps them so response teams can see where help is needed.</p>
+                <ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+                <div class="project-actions">
+                  <a class="project-link" href="https://blue-signal.vercel.app/" aria-label="BlueSignal — Live demo" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="https://github.com/Shubh-kumar1/BLUE-SIGNAL" aria-label="BlueSignal — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
               <div class="project-visual blue-visual"><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="radar"><i></i><i></i><i></i><b></b></div><span class="alert">● MONITORING</span></div>
             </article>
             <article class="project-card quake reveal">
-              <div class="project-index">03</div>
-              <div class="project-copy"><p class="project-type">Live data visualization</p><h3>Earthquake<br />Mapping</h3><p>An interactive map that processes live USGS RSS feeds, turning seismic data into clear visual signals through robust object-oriented parsing and visualization.</p><ul><li>Java</li><li>OOP</li><li>Live feeds</li><li>Data parsing</li></ul></div>
+              <div class="project-index">04</div>
+              <div class="project-copy">
+                <p class="project-type">Data visualization</p>
+                <h3>Earthquake<br />Mapping</h3>
+                <p>I built a Java application that reads USGS earthquake feeds and plots seismic activity on an interactive map.</p>
+                <ul><li>Java</li><li>RSS</li><li>OOP</li></ul>
+                <div class="project-actions">
+                  <a class="project-link" href="https://github.com/Shubh-kumar1/EarthQuakeMapping" aria-label="Earthquake Mapping — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
               <div class="project-visual quake-visual"><div class="map-grid"></div><div class="fault"></div><div class="quake-point p1"></div><div class="quake-point p2"></div><div class="quake-point p3"></div><div class="map-label">USGS / LIVE FEED</div></div>
             </article>
           </div>

@@ -35,3 +35,27 @@
 .project-link:hover { gap: 23px; }
 
 .project-link span { font-size: 15px; }
+
+/* Selected work */
+.project-actions {display:flex; flex-wrap:wrap; column-gap:24px}
+.project-actions .project-link {font-size:11px; gap:8px; padding-block:10px; margin-top:15px}
+.project-actions a:focus-visible {outline:3px solid currentColor; outline-offset:4px}
+.project-copy h3 + p, .project-copy .project-type, .hero-copy {color:var(--soft-ink)}
+.gateway-visual {
+  display:grid; place-items:center; background:radial-gradient(#ffffff1a 1px,transparent 1px) 0 0/18px 18px,#182321;
+  color:#eff5e9; font:12px var(--mono);
+}
+.benchmark {width:min(82%,355px); padding:24px; background:#1d302c; border:1px solid #50645b; box-shadow:8px 8px #101a18}
+.benchmark small {color:var(--lime); letter-spacing:.12em}
+.benchmark strong {display:block; font:600 clamp(36px,4vw,56px) var(--font); letter-spacing:-.06em; margin:10px 0 0; color:var(--lime)}
+.benchmark div {display:flex; justify-content:space-between; border-top:1px solid #50645b; padding-top:12px; margin-top:16px}
+@media(max-width:520px){
+  .project-card h3 {font-size:min(9.6vw,46px)}
+  .benchmark {padding:16px; font-size:10px}
+  .gateway-visual {min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+  html {scroll-behavior:auto}
+  body *, body *::before, body *::after {animation:none!important; transition:none!important}
+  .reveal {opacity:1; transform:none}
+}
