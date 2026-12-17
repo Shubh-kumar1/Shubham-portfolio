@@ -29,12 +29,9 @@
     </header>
 
     <main id="top">
-      <section class="hero wrap section has-photo">
+      <section class="hero wrap section">
         <div class="hero-orb orb-one" aria-hidden="true"></div>
         <div class="hero-orb orb-two" aria-hidden="true"></div>
-        <div class="profile-photo" id="profile-photo" aria-hidden="true">
-          <img id="profile-image" src="assets/profile.jpeg" alt="Shubham Kumar" />
-        </div>
         <div class="availability"><i></i> Open to backend &amp; AI roles</div>
         <p class="eyebrow">Backend &amp; AI engineer</p>
         <h1>Shubham<br /><em>Kumar.</em></h1>
@@ -79,7 +76,7 @@
               <p class="project-type">Currently building · Multi-sport platform</p>
               <h3 id="sporto-title"><img src="assets/sporto/mark.svg" width="48" height="41" alt="" />SportO</h3>
               <p>Imagine moving to a new city and having a team by Sunday.</p>
-              <p>I started SportO for people who still love playing but lost their team somewhere between college, work and moving cities. I want you to find a game at your level, join on your own and leave with an invitation to play again.</p>
+              <p data-project="0">I started SportO for people who still love playing but lost their team somewhere between college, work and moving cities. I want you to find a game at your level, join on your own and leave with an invitation to play again.</p>
               <p>My vision is one sporting profile that travels with you. Your badminton doubles partner, your football team and your weekend cricket club could all be part of it. Over time, your match history could help a captain spot a reliable teammate or a coach discover a player worth watching.</p>
               <p>I’m starting with a simple test in Noida. Can someone who turns up alone become a regular?</p>
               <details>
@@ -106,7 +103,7 @@
               <div class="project-copy">
                 <p class="project-type">API infrastructure</p>
                 <h3>GateKeeper<br />API Gateway</h3>
-                <p>I built a Java gateway that routes requests, enforces rate limits with Redis and handles repeated POST requests safely. Kafka carries access events to a separate analytics service that stores them in MongoDB.</p>
+                <p data-project="1">I built a Java gateway that routes requests, enforces rate limits with Redis and handles repeated POST requests safely. Kafka carries access events to a separate analytics service that stores them in MongoDB.</p>
                 <p class="body-copy">Send a request without signing in. Compare response times through the Vercel proxy and the Spring Boot gateway once it wakes up.</p>
                 <ul><li>Java 21</li><li>Spring Boot</li><li>Redis</li><li>Kafka</li><li>MongoDB</li></ul>
                 <div class="project-actions">
@@ -131,7 +128,7 @@
               <div class="project-copy">
                 <p class="project-type">Sports platform</p>
                 <h3>Cricket<br />Connect</h3>
-                <p>Players can discover cricket sessions and book a spot. I separated booking logic from HTTP routes and database queries in the FastAPI backend.</p>
+                <p data-project="2">Players can discover cricket sessions and book a spot. I separated booking logic from HTTP routes and database queries in the FastAPI backend.</p>
                 <ul><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li></ul>
                 <div class="project-actions">
                   <a class="project-link" href="https://cricket-connect-fastapi.vercel.app/" aria-label="Cricket Connect — Live demo" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
@@ -145,7 +142,7 @@
               <div class="project-copy">
                 <p class="project-type">Applied AI / Flood response</p>
                 <h3>BlueSignal</h3>
-                <p>I led backend development for a flood response map. BlueSignal checks reports from residents in the background and can use Gemini or Groq to classify text when the primary model is unavailable.</p>
+                <p data-project="3">I led backend development for a flood response map. BlueSignal checks reports from residents in the background and can use Gemini or Groq to classify text when the primary model is unavailable.</p>
                 <ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Gemini</li></ul>
                 <div class="project-actions">
                   <a class="project-link" href="https://blue-signal.vercel.app/" aria-label="BlueSignal — Live demo" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
@@ -159,7 +156,7 @@
               <div class="project-copy">
                 <p class="project-type">Data visualization</p>
                 <h3>Earthquake<br />Mapping</h3>
-                <p>I built a Java application that reads USGS earthquake feeds and plots seismic activity on an interactive map.</p>
+                <p data-project="4">I built a Java application that reads USGS earthquake feeds and plots seismic activity on an interactive map.</p>
                 <ul><li>Java</li><li>RSS</li><li>OOP</li></ul>
                 <div class="project-actions">
                   <a class="project-link" href="https://github.com/Shubh-kumar1/EarthQuakeMapping" aria-label="Earthquake Mapping — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>

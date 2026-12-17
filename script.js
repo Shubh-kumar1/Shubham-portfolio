@@ -31,7 +31,7 @@ function applyLiveStats(stats) {
   if (Number.isFinite(stats?.github?.contributions)) statElements.github.innerHTML = withPlus(stats.github.contributions);
   if (stats?.updatedAt) {
     const updated = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' }).format(new Date(stats.updatedAt));
-    statElements.status.innerHTML = `<i></i> Live coding stats · updated ${updated}`;
+    statElements.status.innerHTML = `<i></i> Live coding stats Â· updated ${updated}`;
   }
 }
 
@@ -41,8 +41,23 @@ async function loadLiveStats() {
     if (!response.ok) throw new Error('Serverless stats unavailable');
     applyLiveStats(await response.json());
   } catch {
-    statElements.status.innerHTML = '<i></i> Live stats unavailable — showing the last verified values';
+    statElements.status.innerHTML = '<i></i> Live stats unavailable â€” showing the last verified values';
   }
 }
 
 loadLiveStats();
+
+// A portrait appears only after the owner publishes a new JPEG.
+const portrait = new Image();
+portrait.alt = '';
+portrait.onload = () => {
+  const frame = document.createElement('div');
+  frame.className = 'profile-photo';
+  frame.append(portrait);
+  const hero = document.querySelector('.hero');
+  hero.prepend(frame);
+  hero.classList.add('has-photo');
+};
+fetch('/assets/portrait.json').then(response => response.json()).then(({jpeg}) => {
+  if (jpeg) portrait.src = 'data:image/jpeg;base64,' + jpeg;
+}).catch(() => {});
