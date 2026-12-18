@@ -1,0 +1,40 @@
+{
+  "sporto": {
+    "name": "SportO",
+    "heading": "<h3 id=\"sporto-title\"><img src=\"assets/sporto/mark.svg\" width=\"48\" height=\"41\" alt=\"\" />SportO</h3>",
+    "type": "Currently building · Multi-sport platform",
+    "visual": "<fieldset class=\"sport-gallery\">\r\n              <legend>SportO prototype screens</legend>\r\n              <input type=\"radio\" name=\"sport-view\" id=\"games-view\" checked /><label for=\"games-view\">Games</label>\r\n              <input type=\"radio\" name=\"sport-view\" id=\"map-view\" /><label for=\"map-view\">Map</label>\r\n              <input type=\"radio\" name=\"sport-view\" id=\"venue-view\" /><label for=\"venue-view\">Venue desk</label>\r\n              <div class=\"sport-shots\">\r\n                <img src=\"assets/sporto/v13.png\" width=\"650\" height=\"465\" alt=\"SportO game discovery with weekend cricket and filters for nearby sports\" />\r\n                <img src=\"assets/sporto/map.png\" width=\"650\" height=\"465\" alt=\"Noida venue map with sample prices and distances\" />\r\n                <img src=\"assets/sporto/owner.png\" width=\"650\" height=\"465\" alt=\"Owner dashboard with an hourly booking calendar and venue occupancy\" />\r\n              </div>\r\n            </fieldset>",
+    "images": [
+      "assets/sporto/v13.png",
+      "assets/sporto/map.png",
+      "assets/sporto/owner.png"
+    ],
+    "intro": "<p>Imagine moving to a new city and having a team by Sunday.</p>",
+    "details": "<p>My vision is one sporting profile that travels with you. Your badminton doubles partner, your football team and your weekend cricket club could all be part of it. Over time, your match history could help a captain spot a reliable teammate or a coach discover a player worth watching.</p>\r\n              <p>I’m starting with a simple test in Noida. Can someone who turns up alone become a regular?</p>\r\n              <details>\r\n                <summary>Inside the build</summary>\r\n                <p><strong>Prototyped</strong> · I built and tested game discovery, team balancing, venue calendars and moderation. Weekend cricket is the first pilot I’m planning. Bookings and payments are simulated.</p>\r\n                <p><strong>Next</strong> · Build the booking API with Java 21, Spring Boot and PostgreSQL. The first test is two players trying to book the last spot at the same time. Only one should get it.</p>\r\n              </details>"
+  },
+  "gateway": {
+    "name": "GateKeeper API Gateway",
+    "heading": "<h3>GateKeeper<br />API Gateway</h3>",
+    "type": "API infrastructure",
+    "visual": "<div class=\"project-visual gateway-visual\">\r\n                <div class=\"benchmark\">\r\n                  <small>LOCAL LOAD TEST / 5 MIN</small>\r\n                  <strong>18.09 ms</strong>95th percentile latency\r\n                  <div>Request rate <b>1,000 req/s</b></div>\r\n                  <div>Successful <b>299,828 / 300,000</b></div>\r\n                </div>\r\n              </div>",
+    "extra": "<p class=\"body-copy\">Send a request without signing in. Compare response times through the Vercel proxy and the Spring Boot gateway once it wakes up.</p>"
+  },
+  "cricket": {
+    "name": "Cricket Connect",
+    "heading": "<h3>Cricket<br />Connect</h3>",
+    "type": "Sports platform",
+    "visual": "<div class=\"project-visual cricket-visual\"><div class=\"score-card\"><span>LIVE MATCH</span><b>148<span>/4</span></b><small>16.3 OVERS</small></div><div class=\"field\"></div><div class=\"ball\"></div></div>"
+  },
+  "blue": {
+    "name": "BlueSignal",
+    "heading": "<h3>BlueSignal</h3>",
+    "type": "Applied AI / Flood response",
+    "visual": "<div class=\"project-visual blue-visual\"><div class=\"wave wave-one\"></div><div class=\"wave wave-two\"></div><div class=\"radar\"><i></i><i></i><i></i><b></b></div><span class=\"alert\">● MONITORING</span></div>"
+  },
+  "quake": {
+    "name": "Earthquake Mapping",
+    "heading": "<h3>Earthquake<br />Mapping</h3>",
+    "type": "Data visualization",
+    "visual": "<div class=\"project-visual quake-visual\"><div class=\"map-grid\"></div><div class=\"fault\"></div><div class=\"quake-point p1\"></div><div class=\"quake-point p2\"></div><div class=\"quake-point p3\"></div><div class=\"map-label\">USGS / LIVE FEED</div></div>"
+  }
+}

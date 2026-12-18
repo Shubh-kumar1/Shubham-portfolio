@@ -1,12 +1,8 @@
-const {readPage,editSkills,editEntry,commitImages}=require('../lib/editor');
+const {manageList,readPage,editSkills,editEntry,commitImages}=require('../lib/editor');
 const owner = 209013836;
 const client = process.env.PORTFOLIO_GITHUB_CLIENT_ID || 'Iv23lie5UGgJ6NzNAYg8';
 const repo = 'repos/Shubh-kumar1/Shubham-portfolio';
-const files = new Map([['resume','output/pdf/Shubham_Kumar_Resume.pdf'],['photo','assets/portrait.json'],['projects','index.html'],['entry','index.html'],['skills','index.html']]);
-const names = ['SportO','GateKeeper','Cricket Connect','BlueSignal','Earthquake Mapping'];
-const pattern = /(<p data-project="([0-4])">)([^<]*)(<\/p>)/g;
-const escapeText = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const plain = s => s.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+const files = new Map([['resume','output/pdf/Shubham_Kumar_Resume.pdf'],['photo','assets/portrait.json'],['order','index.html'],['delete','index.html'],['entry','index.html'],['skills','index.html']]);
 const cookie = (name,value,seconds) => '__Host-'+name+'='+encodeURIComponent(value)+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+seconds;
 
 async function oauth(path, values) {
@@ -57,18 +53,17 @@ module.exports = async (req,res)=>{
     if(['poll','read'].includes(action)){
       const file=await github(token,repo+'/contents/index.html?ref=main');
       const html=Buffer.from(file.content,'base64').toString();
-      const projects=Array.from(html.matchAll(pattern),m=>({name:names[m[2]],text:plain(m[3])}));
-      if(projects.length!==5)throw Error();
-      return res.json({projects,sha:file.sha,...readPage(html)});
+      return res.json({sha:file.sha,...readPage(html)});
     }
     if(action!=='publish'||!files.has(kind))return fail(400,'Invalid action.');
     const path=repo+'/contents/'+files.get(kind);
     const current=await github(token,path+'?ref=main');
     let content,entry;
-    if(kind==='skills'||kind==='entry'){
+    if(files.get(kind)==='index.html'){
       if(current.sha!==sha)return fail(409,'The page changed. Reload before editing.');
       const source=Buffer.from(current.content,'base64').toString();
       if(kind==='skills')content=Buffer.from(editSkills(source,data));
+      else if(kind==='delete'||kind==='order')content=Buffer.from(manageList(source,kind,data));
       else{
         const edit=editEntry(source,data);
         entry=edit.entry;
@@ -79,11 +74,6 @@ module.exports = async (req,res)=>{
         }
         content=Buffer.from(edit.updated);
       }
-    }else if(kind==='projects'){
-      if(current.sha!==sha)return fail(409,'The page changed. Reload before editing.');
-      if(!Array.isArray(data)||data.length!==5||data.some(t=>typeof t!=='string'||!t.trim()||t.length>1200))return fail(400,'Enter 1–1200 characters per project.');
-      const html=Buffer.from(current.content,'base64').toString();
-      content=Buffer.from(html.replace(pattern,(_,open,id,old,close)=>open+escapeText(data[id].trim())+close));
     }else{
       if(typeof data!=='string'||data.length>4200000)return fail(400,'Select a file up to 3 MB.');
       content=Buffer.from(data,'base64');

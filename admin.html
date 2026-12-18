@@ -21,8 +21,16 @@ summary{cursor:pointer;font-weight:650;padding:10px 0}
 .group textarea{min-height:88px;margin-bottom:4px}
 .secondary{background:#eeeae2;color:#202225;padding:9px 12px;margin:0 10px 10px 0}
 .previews{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.previews img{width:calc(50% - 4px);object-fit:contain;max-height:170px;background:#eee}
+.previews div{width:calc(50% - 4px)}.previews button{font-size:13px;padding:8px;margin:4px 4px 0 0}.previews img{display:block;width:100%;object-fit:contain;max-height:170px;background:#eee}
 @media(max-width:500px){section{padding:15px}main{padding:18px 12px}}
+
+.manager ol{padding:0;list-style:none}
+.manager li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #ddd;padding:14px 0}
+.manager strong{overflow-wrap:anywhere}
+.manager li div{display:flex;flex-wrap:wrap;gap:5px}
+.manager li button{padding:9px;background:#f0eee9;color:#222;font-size:14px}
+.manager li button:last-child{color:#9c2c1a;background:#ffefe9}
+.manager li button:enabled:hover{background:#ddf8ab}
 </style></head><body><main>
 <header><a href="/">← Portfolio</a><button id="out" hidden>Sign out</button></header>
 <h1>Portfolio editor</h1>

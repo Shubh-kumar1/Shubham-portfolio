@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Shubham Kumar builds backend and AI systems. Explore SportO, a local sports platform in development, and test the GateKeeper API Gateway." />
+    <meta name="description" content="Shubham Kumar builds backend and AI systems. Explore his projects, technical skills and experience." />
     <title>Shubham Kumar — Backend &amp; AI Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,22 +70,15 @@
 
       <section id="projects" class="projects section">
         <div class="wrap">
-          <div class="section-header reveal"><div><p class="eyebrow">02 / Selected work</p><h2>Things I’ve<br /><em>built.</em></h2></div><p>Start with SportO, my current project, then try the live demos or explore the code behind my other work.</p></div>
-          <article class="sporto-feature reveal" id="sporto" aria-labelledby="sporto-title">
-            <div class="sporto-intro">
-              <p class="project-type">Currently building · Multi-sport platform</p>
-              <h3 id="sporto-title"><img src="assets/sporto/mark.svg" width="48" height="41" alt="" />SportO</h3>
-              <p>Imagine moving to a new city and having a team by Sunday.</p>
-              <p data-project="0">I started SportO for people who still love playing but lost their team somewhere between college, work and moving cities. I want you to find a game at your level, join on your own and leave with an invitation to play again.</p>
-              <p>My vision is one sporting profile that travels with you. Your badminton doubles partner, your football team and your weekend cricket club could all be part of it. Over time, your match history could help a captain spot a reliable teammate or a coach discover a player worth watching.</p>
+          <div class="section-header reveal"><div><p class="eyebrow">02 / Selected work</p><h2>Things I’ve<br /><em>built.</em></h2></div><p>Try the live demos, explore the code and see what I’m building.</p></div>
+          <div class="project-list">
+<article data-entry="eyJpZCI6InNwb3J0byIsIm5hbWUiOiJTcG9ydE8iLCJkZXNjcmlwdGlvbiI6Ikkgc3RhcnRlZCBTcG9ydE8gZm9yIHBlb3BsZSB3aG8gc3RpbGwgbG92ZSBwbGF5aW5nIGJ1dCBsb3N0IHRoZWlyIHRlYW0gc29tZXdoZXJlIGJldHdlZW4gY29sbGVnZSwgd29yayBhbmQgbW92aW5nIGNpdGllcy4gSSB3YW50IHlvdSB0byBmaW5kIGEgZ2FtZSBhdCB5b3VyIGxldmVsLCBqb2luIG9uIHlvdXIgb3duIGFuZCBsZWF2ZSB3aXRoIGFuIGludml0YXRpb24gdG8gcGxheSBhZ2Fpbi4iLCJzdGFjayI6W10sImdpdGh1YiI6IiIsImRlbW8iOiIiLCJpbWFnZXMiOlsiYXNzZXRzL3Nwb3J0by92MTMucG5nIiwiYXNzZXRzL3Nwb3J0by9tYXAucG5nIiwiYXNzZXRzL3Nwb3J0by9vd25lci5wbmciXX0" class="sporto-feature reveal" id="sporto"><div class="sporto-intro"><p class="project-type">Currently building · Multi-sport platform</p><h3 id="sporto-title"><img src="assets/sporto/mark.svg" width="48" height="41" alt="" />SportO</h3><p>Imagine moving to a new city and having a team by Sunday.</p><p>I started SportO for people who still love playing but lost their team somewhere between college, work and moving cities. I want you to find a game at your level, join on your own and leave with an invitation to play again.</p><p>My vision is one sporting profile that travels with you. Your badminton doubles partner, your football team and your weekend cricket club could all be part of it. Over time, your match history could help a captain spot a reliable teammate or a coach discover a player worth watching.</p>
               <p>I’m starting with a simple test in Noida. Can someone who turns up alone become a regular?</p>
               <details>
                 <summary>Inside the build</summary>
                 <p><strong>Prototyped</strong> · I built and tested game discovery, team balancing, venue calendars and moderation. Weekend cricket is the first pilot I’m planning. Bookings and payments are simulated.</p>
                 <p><strong>Next</strong> · Build the booking API with Java 21, Spring Boot and PostgreSQL. The first test is two players trying to book the last spot at the same time. Only one should get it.</p>
-              </details>
-            </div>
-            <fieldset class="sport-gallery">
+              </details></div><fieldset class="sport-gallery">
               <legend>SportO prototype screens</legend>
               <input type="radio" name="sport-view" id="games-view" checked /><label for="games-view">Games</label>
               <input type="radio" name="sport-view" id="map-view" /><label for="map-view">Map</label>
@@ -95,75 +88,19 @@
                 <img src="assets/sporto/map.png" width="650" height="465" alt="Noida venue map with sample prices and distances" />
                 <img src="assets/sporto/owner.png" width="650" height="465" alt="Owner dashboard with an hourly booking calendar and venue occupancy" />
               </div>
-            </fieldset>
-          </article>
-          <div class="project-list">
-            <article class="project-card gateway reveal">
-              <div class="project-index">01</div>
-              <div class="project-copy">
-                <p class="project-type">API infrastructure</p>
-                <h3>GateKeeper<br />API Gateway</h3>
-                <p data-project="1">I built a Java gateway that routes requests, enforces rate limits with Redis and handles repeated POST requests safely. Kafka carries access events to a separate analytics service that stores them in MongoDB.</p>
-                <p class="body-copy">Send a request without signing in. Compare response times through the Vercel proxy and the Spring Boot gateway once it wakes up.</p>
-                <ul><li>Java 21</li><li>Spring Boot</li><li>Redis</li><li>Kafka</li><li>MongoDB</li></ul>
-                <div class="project-actions">
-                  <a class="project-link" href="https://gatekeeper-api-gateway.vercel.app/?live" aria-label="GateKeeper — Test live API" target="_blank" rel="noreferrer">Test live API <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://gatekeeper-api-gateway.vercel.app/" aria-label="GateKeeper — Demo console" target="_blank" rel="noreferrer">Demo console <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/blob/main/docs/failover.mp4" aria-label="GateKeeper — Failover video" target="_blank" rel="noreferrer">Failover video <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway" aria-label="GateKeeper — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/tree/main/performance" aria-label="GateKeeper — Load test" target="_blank" rel="noreferrer">Load test <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-              <div class="project-visual gateway-visual">
+            </fieldset></article>
+<article data-entry="eyJpZCI6ImdhdGV3YXkiLCJuYW1lIjoiR2F0ZUtlZXBlciBBUEkgR2F0ZXdheSIsImRlc2NyaXB0aW9uIjoiSSBidWlsdCBhIEphdmEgZ2F0ZXdheSB0aGF0IHJvdXRlcyByZXF1ZXN0cywgZW5mb3JjZXMgcmF0ZSBsaW1pdHMgd2l0aCBSZWRpcyBhbmQgaGFuZGxlcyByZXBlYXRlZCBQT1NUIHJlcXVlc3RzIHNhZmVseS4gS2Fma2EgY2FycmllcyBhY2Nlc3MgZXZlbnRzIHRvIGEgc2VwYXJhdGUgYW5hbHl0aWNzIHNlcnZpY2UgdGhhdCBzdG9yZXMgdGhlbSBpbiBNb25nb0RCLiIsInN0YWNrIjpbIkphdmEgMjEiLCJTcHJpbmcgQm9vdCIsIlJlZGlzIiwiS2Fma2EiLCJNb25nb0RCIl0sImdpdGh1YiI6Imh0dHBzOi8vZ2l0aHViLmNvbS9TaHViaC1rdW1hcjEvZ2F0ZWtlZXBlci1hcGktZ2F0ZXdheSIsImRlbW8iOiJodHRwczovL2dhdGVrZWVwZXItYXBpLWdhdGV3YXkudmVyY2VsLmFwcC8_bGl2ZSIsImltYWdlcyI6W119" class="project-card gateway reveal"><div class="project-index">02</div><div class="project-copy"><p class="project-type">API infrastructure</p><h3>GateKeeper<br />API Gateway</h3><p>I built a Java gateway that routes requests, enforces rate limits with Redis and handles repeated POST requests safely. Kafka carries access events to a separate analytics service that stores them in MongoDB.</p><p class="body-copy">Send a request without signing in. Compare response times through the Vercel proxy and the Spring Boot gateway once it wakes up.</p><ul><li>Java 21</li><li>Spring Boot</li><li>Redis</li><li>Kafka</li><li>MongoDB</li></ul><div class="project-actions"><a class="project-link" target="_blank" rel="noreferrer" aria-label="GateKeeper API Gateway — Test live API" href="https://gatekeeper-api-gateway.vercel.app/?live">Test live API ↗</a><a class="project-link" target="_blank" rel="noreferrer" aria-label="GateKeeper API Gateway — GitHub" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway">GitHub ↗</a><a class="project-link" target="_blank" rel="noreferrer" aria-label="GateKeeper API Gateway — Demo console" href="https://gatekeeper-api-gateway.vercel.app/">Demo console ↗</a><a class="project-link" target="_blank" rel="noreferrer" aria-label="GateKeeper API Gateway — Failover video" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/blob/main/docs/failover.mp4">Failover video ↗</a><a class="project-link" target="_blank" rel="noreferrer" aria-label="GateKeeper API Gateway — Load test" href="https://github.com/Shubh-kumar1/gatekeeper-api-gateway/tree/main/performance">Load test ↗</a></div></div><div class="project-visual gateway-visual">
                 <div class="benchmark">
                   <small>LOCAL LOAD TEST / 5 MIN</small>
                   <strong>18.09 ms</strong>95th percentile latency
                   <div>Request rate <b>1,000 req/s</b></div>
                   <div>Successful <b>299,828 / 300,000</b></div>
                 </div>
-              </div>
-            </article>
-            <article class="project-card cricket reveal">
-              <div class="project-index">02</div>
-              <div class="project-copy">
-                <p class="project-type">Sports platform</p>
-                <h3>Cricket<br />Connect</h3>
-                <p data-project="2">Players can discover cricket sessions and book a spot. I separated booking logic from HTTP routes and database queries in the FastAPI backend.</p>
-                <ul><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li></ul>
-                <div class="project-actions">
-                  <a class="project-link" href="https://cricket-connect-fastapi.vercel.app/" aria-label="Cricket Connect — Live demo" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://github.com/Shubh-kumar1/Cricket-connect" aria-label="Cricket Connect — Backend repo" target="_blank" rel="noreferrer">Backend repo <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-              <div class="project-visual cricket-visual"><div class="score-card"><span>LIVE MATCH</span><b>148<span>/4</span></b><small>16.3 OVERS</small></div><div class="field"></div><div class="ball"></div></div>
-            </article>
-            <article class="project-card blue reveal">
-              <div class="project-index">03</div>
-              <div class="project-copy">
-                <p class="project-type">Applied AI / Flood response</p>
-                <h3>BlueSignal</h3>
-                <p data-project="3">I led backend development for a flood response map. BlueSignal checks reports from residents in the background and can use Gemini or Groq to classify text when the primary model is unavailable.</p>
-                <ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Gemini</li></ul>
-                <div class="project-actions">
-                  <a class="project-link" href="https://blue-signal.vercel.app/" aria-label="BlueSignal — Live demo" target="_blank" rel="noreferrer">Live demo <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://github.com/Shubh-kumar1/BLUE-SIGNAL" aria-label="BlueSignal — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-              <div class="project-visual blue-visual"><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="radar"><i></i><i></i><i></i><b></b></div><span class="alert">● MONITORING</span></div>
-            </article>
-            <article class="project-card quake reveal">
-              <div class="project-index">04</div>
-              <div class="project-copy">
-                <p class="project-type">Data visualization</p>
-                <h3>Earthquake<br />Mapping</h3>
-                <p data-project="4">I built a Java application that reads USGS earthquake feeds and plots seismic activity on an interactive map.</p>
-                <ul><li>Java</li><li>RSS</li><li>OOP</li></ul>
-                <div class="project-actions">
-                  <a class="project-link" href="https://github.com/Shubh-kumar1/EarthQuakeMapping" aria-label="Earthquake Mapping — GitHub" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-              <div class="project-visual quake-visual"><div class="map-grid"></div><div class="fault"></div><div class="quake-point p1"></div><div class="quake-point p2"></div><div class="quake-point p3"></div><div class="map-label">USGS / LIVE FEED</div></div>
-            </article>
+              </div></article>
+<article data-entry="eyJpZCI6ImNyaWNrZXQiLCJuYW1lIjoiQ3JpY2tldCBDb25uZWN0IiwiZGVzY3JpcHRpb24iOiJQbGF5ZXJzIGNhbiBkaXNjb3ZlciBjcmlja2V0IHNlc3Npb25zIGFuZCBib29rIGEgc3BvdC4gSSBzZXBhcmF0ZWQgYm9va2luZyBsb2dpYyBmcm9tIEhUVFAgcm91dGVzIGFuZCBkYXRhYmFzZSBxdWVyaWVzIGluIHRoZSBGYXN0QVBJIGJhY2tlbmQuIiwic3RhY2siOlsiRmFzdEFQSSIsIlNRTEFsY2hlbXkiLCJQb3N0Z3JlU1FMIl0sImdpdGh1YiI6Imh0dHBzOi8vZ2l0aHViLmNvbS9TaHViaC1rdW1hcjEvQ3JpY2tldC1jb25uZWN0IiwiZGVtbyI6Imh0dHBzOi8vY3JpY2tldC1jb25uZWN0LWZhc3RhcGkudmVyY2VsLmFwcC8iLCJpbWFnZXMiOltdfQ" class="project-card cricket reveal"><div class="project-index">03</div><div class="project-copy"><p class="project-type">Sports platform</p><h3>Cricket<br />Connect</h3><p>Players can discover cricket sessions and book a spot. I separated booking logic from HTTP routes and database queries in the FastAPI backend.</p><ul><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li></ul><div class="project-actions"><a class="project-link" target="_blank" rel="noreferrer" aria-label="Cricket Connect — Live demo" href="https://cricket-connect-fastapi.vercel.app/">Live demo ↗</a><a class="project-link" target="_blank" rel="noreferrer" aria-label="Cricket Connect — GitHub" href="https://github.com/Shubh-kumar1/Cricket-connect">GitHub ↗</a></div></div><div class="project-visual cricket-visual"><div class="score-card"><span>LIVE MATCH</span><b>148<span>/4</span></b><small>16.3 OVERS</small></div><div class="field"></div><div class="ball"></div></div></article>
+<article data-entry="eyJpZCI6ImJsdWUiLCJuYW1lIjoiQmx1ZVNpZ25hbCIsImRlc2NyaXB0aW9uIjoiSSBsZWQgYmFja2VuZCBkZXZlbG9wbWVudCBmb3IgYSBmbG9vZCByZXNwb25zZSBtYXAuIEJsdWVTaWduYWwgY2hlY2tzIHJlcG9ydHMgZnJvbSByZXNpZGVudHMgaW4gdGhlIGJhY2tncm91bmQgYW5kIGNhbiB1c2UgR2VtaW5pIG9yIEdyb3EgdG8gY2xhc3NpZnkgdGV4dCB3aGVuIHRoZSBwcmltYXJ5IG1vZGVsIGlzIHVuYXZhaWxhYmxlLiIsInN0YWNrIjpbIlB5dGhvbiIsIkZhc3RBUEkiLCJQb3N0Z3JlU1FMIiwiR2VtaW5pIl0sImdpdGh1YiI6Imh0dHBzOi8vZ2l0aHViLmNvbS9TaHViaC1rdW1hcjEvQkxVRS1TSUdOQUwiLCJkZW1vIjoiaHR0cHM6Ly9ibHVlLXNpZ25hbC52ZXJjZWwuYXBwLyIsImltYWdlcyI6W119" class="project-card blue reveal"><div class="project-index">04</div><div class="project-copy"><p class="project-type">Applied AI / Flood response</p><h3>BlueSignal</h3><p>I led backend development for a flood response map. BlueSignal checks reports from residents in the background and can use Gemini or Groq to classify text when the primary model is unavailable.</p><ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Gemini</li></ul><div class="project-actions"><a class="project-link" target="_blank" rel="noreferrer" aria-label="BlueSignal — Live demo" href="https://blue-signal.vercel.app/">Live demo ↗</a><a class="project-link" target="_blank" rel="noreferrer" aria-label="BlueSignal — GitHub" href="https://github.com/Shubh-kumar1/BLUE-SIGNAL">GitHub ↗</a></div></div><div class="project-visual blue-visual"><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="radar"><i></i><i></i><i></i><b></b></div><span class="alert">● MONITORING</span></div></article>
+<article data-entry="eyJpZCI6InF1YWtlIiwibmFtZSI6IkVhcnRocXVha2UgTWFwcGluZyIsImRlc2NyaXB0aW9uIjoiSSBidWlsdCBhIEphdmEgYXBwbGljYXRpb24gdGhhdCByZWFkcyBVU0dTIGVhcnRocXVha2UgZmVlZHMgYW5kIHBsb3RzIHNlaXNtaWMgYWN0aXZpdHkgb24gYW4gaW50ZXJhY3RpdmUgbWFwLiIsInN0YWNrIjpbIkphdmEiLCJSU1MiLCJPT1AiXSwiZ2l0aHViIjoiaHR0cHM6Ly9naXRodWIuY29tL1NodWJoLWt1bWFyMS9FYXJ0aFF1YWtlTWFwcGluZyIsImRlbW8iOiIiLCJpbWFnZXMiOltdfQ" class="project-card quake reveal"><div class="project-index">05</div><div class="project-copy"><p class="project-type">Data visualization</p><h3>Earthquake<br />Mapping</h3><p>I built a Java application that reads USGS earthquake feeds and plots seismic activity on an interactive map.</p><ul><li>Java</li><li>RSS</li><li>OOP</li></ul><div class="project-actions"><a class="project-link" target="_blank" rel="noreferrer" aria-label="Earthquake Mapping — GitHub" href="https://github.com/Shubh-kumar1/EarthQuakeMapping">GitHub ↗</a></div></div><div class="project-visual quake-visual"><div class="map-grid"></div><div class="fault"></div><div class="quake-point p1"></div><div class="quake-point p2"></div><div class="quake-point p3"></div><div class="map-label">USGS / LIVE FEED</div></div></article>
+<!-- end projects -->
           </div>
         </div>
       </section>

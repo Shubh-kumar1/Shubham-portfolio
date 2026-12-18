@@ -28,18 +28,19 @@ function panel(title,kind,read,onSave){
   button.onclick=async()=>{
     try{
       button.disabled=true;
+      section.inert=true;
       const data=await read();
       if(!confirm('Publish '+title.toLowerCase()+' to the public GitHub repository and live site?'))return;
       say('Saving to GitHub…');
       const saved=await call('publish',{kind,data,sha:version});
-      if(['projects','entry','skills'].includes(kind))version=saved.sha;
+      if(['entry','skills'].includes(kind))version=saved.sha;
       onSave?.(saved);
       say('Saved to GitHub. Allow a moment for the site to deploy.');
-    }catch(e){say(e.message)}finally{button.disabled=false}
+    }catch(e){say(e.message)}finally{button.disabled=false;section.inert=false}
   };
   return node=>section.insertBefore(node,button);
 }
-function show({projects,sha,skills,entries}){
+function show({sha,skills,entries}){
   version=sha;
   el('auth').hidden=true;
   el('editor').hidden=el('out').hidden=false;
@@ -62,13 +63,6 @@ function show({projects,sha,skills,entries}){
     const label=make('label',(kind==='resume'?'PDF':'JPEG')+' · up to 3 MB');
     label.htmlFor=kind;add(label);add(input);
   }
-  const boxes=[];
-  const add=panel('Project descriptions','projects',()=>boxes.map(box=>box.value));
-  projects.forEach(({name,text})=>{
-    const label=make('label',name);
-    const box=make('textarea',text);box.maxLength=1200;
-    boxes.push(box);label.append(box);add(label);
-  });
 }
 el('start').onclick=async()=>{
   el('start').disabled=true;
@@ -126,16 +120,91 @@ function projectPanel(entries){
   const previews=make('div','');
   previews.className='previews';
   let images,pending=false,generation=0;
+  const manager=make('section','');
+  manager.className='manager';
+  const rows=make('ol','');
+  const saveOrder=make('button','Publish order');
+  let order=entries.map(e=>e.id);
+  let busy=false;
+  manager.append(make('h2','Manage projects'),make('p','Move projects up or down, then publish the order. Select Edit to change a project below.'),rows,saveOrder);
+  el('editor').prepend(manager);
+  async function manage(kind,data,message){
+    if(busy||!confirm(message))return;
+    busy=true;
+    manager.inert=true;
+    try{
+      say('Saving to GitHub…');
+      const result=await call('publish',{kind,data,sha:version});
+      version=result.sha;
+      if(kind==='order'){
+        entries=order.map(id=>entries.find(e=>e.id===id));
+        const selected=choice.value;
+        const options=new Map(Array.from(choice.options,o=>[o.value,o]));
+        order.forEach(id=>choice.append(options.get(id)));
+        choice.value=selected;
+        say('Order saved. The live site will update after deployment.');
+      }else{
+        entries=entries.filter(e=>e.id!==data);
+        order=order.filter(id=>id!==data);
+        if(choice.value===data)selectProject('');
+        else Array.from(choice.options).find(o=>o.value===data)?.remove();
+        say('Project removed. The public page will update after deployment.');
+      }
+      draw();
+    }catch(error){say(error.message)}
+    finally{busy=false;manager.inert=false}
+  }
+  saveOrder.onclick=()=>manage('order',order,'Publish this project order to the portfolio?');
+  function draw(){
+    rows.replaceChildren();
+    saveOrder.disabled=order.every((id,i)=>entries[i]?.id===id);
+    order.forEach((id,i)=>{
+      const item=entries.find(e=>e.id===id);
+      const row=make('li','');
+      const controls=make('div','');
+      row.append(make('strong',(i+1)+'. '+item.name),controls);
+      function action(text,fn,disabled=false){
+        const button=make('button',text);
+        button.type='button';
+        button.setAttribute('aria-label',text+' '+item.name);
+        button.onclick=fn;
+        button.disabled=disabled;
+        controls.append(button);
+      }
+      function move(delta){
+        order.splice(i,1);
+        order.splice(i+delta,0,id);
+        draw();
+        rows.children[i+delta].querySelector('button').focus({preventScroll:true});
+      }
+      action('Edit',()=>{
+        choice.value=id;loadProject();
+        choice.scrollIntoView({block:'center'});fields.name.focus({preventScroll:true});
+      });
+      action('↑ Up',()=>move(-1),i===0);
+      action('↓ Down',()=>move(1),i===order.length-1);
+      action('Delete',()=>manage('delete',id,'Remove “'+item.name+'” from your public portfolio now? Its repository, deployed app and uploaded files will remain. This does not publish pending moves.'));
+      rows.append(row);
+    });
+  }
+  draw();
   const add=panel('Project','entry',()=>{
     if(pending)throw Error('Wait for the image previews.');
     const data={id:choice.value,images};
     for(const [key,input] of Object.entries(fields))data[key]=input.value.trim();
     data.stack=data.stack.split(/[,·\n]/).map(t=>t.trim()).filter(Boolean);
-    if(!data.name||!data.description||!data.stack.length)throw Error('Enter a name, description and tech stack.');
+    if(!data.name||!data.description||(!data.stack.length&&choice.value!=='sporto'))throw Error('Enter a name, description and tech stack.');
     return data;
   },({entry})=>{
-    if(images)entry.images.forEach((path,i)=>localImages.set(path,'data:image/webp;base64,'+images[i]));
-    entries=[entry,...entries.filter(item=>item.id!==entry.id)];
+    entry.images.forEach((path,i)=>{if(typeof images[i]==='string')localImages.set(path,'data:image/webp;base64,'+images[i])});
+    const at=entries.findIndex(item=>item.id===entry.id);
+    if(at>=0)entries[at]=entry;
+    else{
+      const pos=entries[0]?.id==='sporto'?1:0;
+      entries.splice(pos,0,entry);
+      order.splice(pos,0,entry.id);
+    }
+    draw();
     selectProject(entry.id);
   });
   const label=make('label','Add or edit a project');
@@ -148,21 +217,32 @@ function projectPanel(entries){
   const upload=make('label','Screenshots · up to 4 JPEG, PNG or WebP files');
   files.type='file';files.accept='image/png,image/jpeg,image/webp';files.multiple=true;
   upload.append(files);add(upload);
-  add(make('p','The first image is the cover. Selecting files replaces the gallery. Images are compressed before publishing.'));
+  add(make('p','Select files to add to the gallery. The first image is the cover. Clear images before replacing the entire gallery. Clearing custom images restores the default artwork where available.'));
   add(previews);
   const clear=make('button','Clear images');clear.className='secondary';add(clear);
-  function preview(urls){
+  function preview(){
     previews.replaceChildren();
-    urls.forEach((url,i)=>{
-      const img=new Image();img.src=url;img.alt='Screenshot '+(i+1);previews.append(img);
+    images.forEach((image,i)=>{
+      const tile=make('div','');
+      const img=new Image();
+      img.src=typeof image==='string'?'data:image/webp;base64,'+image:localImages.get(image.keep)||'/'+image.keep;
+      img.alt='Screenshot '+(i+1);
+      const cover=make('button',i?'Set cover':'Cover');
+      cover.disabled=i===0;
+      cover.onclick=()=>{images.unshift(...images.splice(i,1));preview()};
+      const remove=make('button','Remove');
+      remove.setAttribute('aria-label','Remove screenshot '+(i+1));
+      remove.onclick=()=>{images.splice(i,1);preview()};
+      tile.append(img,cover,remove);
+      previews.append(tile);
     });
-    clear.hidden=!urls.length;
+    clear.hidden=!images.length;
   }
   function loadProject(){
     const item=entries.find(e=>e.id===choice.value);
     for(const [key,input] of Object.entries(fields))input.value=item?(key==='stack'?item.stack.join(', '):item[key]):'';
-    generation++;pending=false;files.value='';images=undefined;
-    preview(item?item.images.map(path=>localImages.get(path)||'/'+path):[]);
+    generation++;pending=false;files.value='';images=(item?.images||[]).map(keep=>({keep}));
+    preview();
   }
   function selectProject(id){
     choice.replaceChildren(new Option('+ Add new project',''));
@@ -170,17 +250,17 @@ function projectPanel(entries){
     choice.value=id;loadProject();
   }
   choice.onchange=loadProject;
-  clear.onclick=()=>{generation++;pending=false;images=[];files.value='';preview([])};
+  clear.onclick=()=>{generation++;pending=false;images=[];files.value='';preview()};
   files.onchange=async()=>{
     const current=++generation;
     pending=true;
     try{
       const list=Array.from(files.files);
-      if(!list.length||list.length>4)throw Error('Select one to four images.');
+      if(!list.length||images.length+list.length>4)throw Error('Keep up to four images. Remove an existing image to make room.');
       const urls=[];
       for(const file of list)urls.push(await screenshot(file));
       if(current!==generation)return;
-      images=urls.map(url=>url.split(',')[1]);preview(urls);say('Screenshots ready for review.');
+      images.push(...urls.map(url=>url.split(',')[1]));files.value='';preview();say('Screenshots ready for review.');
     }catch(e){if(current===generation){files.value='';say(e.message)}}
     finally{if(current===generation)pending=false}
   };

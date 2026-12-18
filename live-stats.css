@@ -134,3 +134,10 @@ body.dark :is(.education-detail p,.eyebrow,.skill-groups span,.credential-list b
 .shots img {width:100%;display:block;max-height:100px;object-fit:cover}
 .shots a:first-child img {max-height:420px;object-fit:contain}
 .shots a:focus-visible {outline:3px solid var(--lime);outline-offset:2px}
+.project-list .sporto-feature {margin:0}
+.sporto-feature ul {list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0}
+.sporto-feature li {font:11px var(--mono);border:1px solid #666;padding:6px}
+.sporto-feature .project-link {color:#ff916a}
+.project-list .project-copy,.sporto-intro {min-width:0;overflow-wrap:anywhere}
+.project-list .shots {min-width:0}
+.sporto-feature .shots {align-self:center}
