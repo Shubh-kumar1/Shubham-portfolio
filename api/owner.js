@@ -1,5 +1,5 @@
 const owner = 209013836;
-const client = process.env.PORTFOLIO_GITHUB_CLIENT_ID || '';
+const client = process.env.PORTFOLIO_GITHUB_CLIENT_ID || 'Iv23lie5UGgJ6NzNAYg8';
 const repo = 'repos/Shubh-kumar1/Shubham-portfolio';
 const files = new Map([['resume','output/pdf/Shubham_Kumar_Resume.pdf'],['photo','assets/portrait.json'],['projects','index.html']]);
 const names = ['SportO','GateKeeper','Cricket Connect','BlueSignal','Earthquake Mapping'];
