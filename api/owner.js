@@ -1,7 +1,8 @@
+const {readPage,editSkills,editEntry,commitImages}=require('../lib/editor');
 const owner = 209013836;
 const client = process.env.PORTFOLIO_GITHUB_CLIENT_ID || 'Iv23lie5UGgJ6NzNAYg8';
 const repo = 'repos/Shubh-kumar1/Shubham-portfolio';
-const files = new Map([['resume','output/pdf/Shubham_Kumar_Resume.pdf'],['photo','assets/portrait.json'],['projects','index.html']]);
+const files = new Map([['resume','output/pdf/Shubham_Kumar_Resume.pdf'],['photo','assets/portrait.json'],['projects','index.html'],['entry','index.html'],['skills','index.html']]);
 const names = ['SportO','GateKeeper','Cricket Connect','BlueSignal','Earthquake Mapping'];
 const pattern = /(<p data-project="([0-4])">)([^<]*)(<\/p>)/g;
 const escapeText = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -16,10 +17,10 @@ async function oauth(path, values) {
   if(!response.ok) throw Error();
   return response.json();
 }
-async function github(token,path,body) {
+async function github(token,path,body,method=body?'PUT':'GET') {
   const response = await fetch('https://api.github.com/'+path,{
     headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json','User-Agent':'Shubham-portfolio'},
-    method:body?'PUT':'GET',body:body?JSON.stringify(body):undefined,redirect:'error',cache:'no-store'
+    method,body:body?JSON.stringify(body):undefined,redirect:'error',cache:'no-store'
   });
   if(!response.ok) throw Object.assign(Error(),{status:response.status});
   return response.json();
@@ -58,13 +59,27 @@ module.exports = async (req,res)=>{
       const html=Buffer.from(file.content,'base64').toString();
       const projects=Array.from(html.matchAll(pattern),m=>({name:names[m[2]],text:plain(m[3])}));
       if(projects.length!==5)throw Error();
-      return res.json({projects,sha:file.sha});
+      return res.json({projects,sha:file.sha,...readPage(html)});
     }
     if(action!=='publish'||!files.has(kind))return fail(400,'Invalid action.');
     const path=repo+'/contents/'+files.get(kind);
     const current=await github(token,path+'?ref=main');
-    let content;
-    if(kind==='projects'){
+    let content,entry;
+    if(kind==='skills'||kind==='entry'){
+      if(current.sha!==sha)return fail(409,'The page changed. Reload before editing.');
+      const source=Buffer.from(current.content,'base64').toString();
+      if(kind==='skills')content=Buffer.from(editSkills(source,data));
+      else{
+        const edit=editEntry(source,data);
+        entry=edit.entry;
+        if(edit.uploads.length){
+          const request=(endpoint,body,method)=>github(token,repo+'/'+endpoint,body,method);
+          const next=await commitImages(request,sha,edit.updated,edit.uploads);
+          return res.json({sha:next,entry});
+        }
+        content=Buffer.from(edit.updated);
+      }
+    }else if(kind==='projects'){
       if(current.sha!==sha)return fail(409,'The page changed. Reload before editing.');
       if(!Array.isArray(data)||data.length!==5||data.some(t=>typeof t!=='string'||!t.trim()||t.length>1200))return fail(400,'Enter 1–1200 characters per project.');
       const html=Buffer.from(current.content,'base64').toString();
@@ -77,8 +92,9 @@ module.exports = async (req,res)=>{
     }
     if(kind==='photo')content=Buffer.from(JSON.stringify({jpeg:content.toString('base64')}));
     const saved=await github(token,path,{message:'Update portfolio '+kind,content:content.toString('base64'),sha:current.sha,branch:'main'});
-    return res.json({sha:saved.content.sha});
+    return res.json({sha:saved.content.sha,entry});
   }catch(e){
+    if(e.status===400)return fail(400,e.message);
     if(e.status===401)return fail(401,'Session expired. Sign in again.');
     if(e.status===409)return fail(409,'A newer version exists. Reload and retry.');
     return fail(502,'GitHub could not complete this action. Check app access and retry.');

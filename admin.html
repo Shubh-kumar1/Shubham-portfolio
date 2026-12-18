@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Portfolio editor · Shubham Kumar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f2ed;color:#202225;font:16px/1.55 system-ui}
@@ -13,6 +13,16 @@ button,#verify{display:inline-block;background:#202225;color:white;font:inherit;
 button:disabled{opacity:.55}label{display:block;font-weight:600}input,textarea{width:100%;font:inherit;margin:10px 0 18px}
 textarea{padding:12px;min-height:150px;resize:vertical;font-weight:400}output{display:block;position:sticky;top:0;padding:14px;background:#ddf8ab}code{font-size:26px}
 [hidden]{display:none!important}
+
+input:not([type=file]),select,textarea{padding:11px;border:1px solid #aaa;background:#faf9f5;font:inherit;width:100%;font-weight:400}
+select{margin:8px 0 18px}output{z-index:2}details{margin-bottom:20px}
+summary{cursor:pointer;font-weight:650;padding:10px 0}
+.group{padding:16px 0;border-top:1px solid #ddd}
+.group textarea{min-height:88px;margin-bottom:4px}
+.secondary{background:#eeeae2;color:#202225;padding:9px 12px;margin:0 10px 10px 0}
+.previews{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.previews img{width:calc(50% - 4px);object-fit:contain;max-height:170px;background:#eee}
+@media(max-width:500px){section{padding:15px}main{padding:18px 12px}}
 </style></head><body><main>
 <header><a href="/">← Portfolio</a><button id="out" hidden>Sign out</button></header>
 <h1>Portfolio editor</h1>

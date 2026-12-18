@@ -124,3 +124,13 @@ body.dark :is(.education-detail p,.eyebrow,.skill-groups span,.credential-list b
   .sporto-feature {grid-template-columns:100%; gap:18px}
   .sport-gallery label {padding:12px 7px; font-size:11px}
 }
+
+.addition .project-copy,.skill-groups div>* {min-width:0;overflow-wrap:anywhere}
+.addition h3 {font-size:clamp(36px,4vw,64px);line-height:1}
+.shots {display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;background:#182321;gap:10px;padding:22px}
+.shots strong {color:var(--lime);font-size:80px;letter-spacing:-.07em}
+.shots a {min-width:0;flex:1 1 24%}
+.shots a:first-child {flex-basis:100%}
+.shots img {width:100%;display:block;max-height:100px;object-fit:cover}
+.shots a:first-child img {max-height:420px;object-fit:contain}
+.shots a:focus-visible {outline:3px solid var(--lime);outline-offset:2px}
